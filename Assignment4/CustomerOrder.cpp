@@ -87,7 +87,7 @@ namespace seneca{
     
     bool CustomerOrder::isOrderFilled() const{
         for (size_t i = 0; i < m_cntItem; i++){
-            if (!m_lstItem[i]->m_isFilled){
+            if(!m_lstItem[i]->m_isFilled){
                 return false;
             }
         }
@@ -107,17 +107,16 @@ namespace seneca{
 
     void CustomerOrder::fillItem(Station& station, std::ostream& os){
         for (size_t i = 0; i < m_cntItem; i++){
-            if (m_lstItem[i]->m_itemName == station.getItemName() && !m_lstItem[i]->m_isFilled){
-                if (station.getQuantity() > 0){
+            if (m_lstItem[i]->m_itemName == station.getItemName() &&!m_lstItem[i]->m_isFilled){
+                if(station.getQuantity() > 0){
                     m_lstItem[i]->m_serialNumber = station.getNextSerialNumber();
                     m_lstItem[i]->m_isFilled = true;
                     station.updateQuantity();
-                    
-                    os << "    Filled " << m_name << ", " << m_product << " [" << m_lstItem[i]->m_itemName << "]" << std::endl;
+                    os << "    Filled " << m_name << ", " << m_product<< " [" << m_lstItem[i]->m_itemName << "]" << std::endl;
+                    break;
                 }else{
                     os << "    Unable to fill " << m_name << ", " << m_product << " [" << m_lstItem[i]->m_itemName << "]" << std::endl;
                 }
-                break;
             }
         }
     }
@@ -129,7 +128,7 @@ namespace seneca{
             os << "[" << std::right << std::setfill('0') << std::setw(6) << m_lstItem[i]->m_serialNumber << "] ";
             os << std::left << std::setfill(' ') << std::setw(m_widthField) << m_lstItem[i]->m_itemName;
             os << " - ";
-            if (m_lstItem[i]->m_isFilled){
+            if(m_lstItem[i]->m_isFilled){
                 os << "FILLED";
             }
             else{
