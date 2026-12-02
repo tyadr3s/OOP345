@@ -1,0 +1,2 @@
+In this assignment I learned more about dynamic memory, move semantics, inheritance, STL algorithms ... The most challenging part was the las cpp file using STL.
+This assignment helped me better understand how different classes work together in C++ and practice for the final.
